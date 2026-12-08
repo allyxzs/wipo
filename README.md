@@ -65,7 +65,7 @@ cp include/config.example.h include/config.h
 
 Edite `include/config.h`: defina `WIPO_WIFI_SSID`, `WIPO_WIFI_PASSWORD` e uma senha de ponto de acesso com **pelo menos oito caracteres**. Mantenha `WIPO_MQTT_HOST` vazio para usar somente HTTP. O arquivo real de configuração é ignorado pelo Git.
 
-O padrão do `platformio.ini` é `-D WIPO_MATRIX=1`. Para LCD, troque por `-D WIPO_MATRIX=0`. Depois:
+O ambiente padrão do `platformio.ini` é `matrix`. Para LCD, use o ambiente `lcd`. Depois:
 
 ```bash
 python3 tools/embed_web.py
@@ -73,6 +73,8 @@ pio run
 pio run --target upload
 pio device monitor
 ```
+
+Para compilar e gravar o perfil LCD, use `pio run -e lcd` e `pio run -e lcd --target upload`.
 
 O monitor serial, em **115200 baud**, mostra o endereço. No Wi-Fi, abra `http://IP_DO_ESP32/`. Se a rede não conectar em 12 segundos, o ESP32 cria **WiPo-Display**; conecte o celular com a senha configurada e abra `http://192.168.4.1/`. O ponto de acesso permite controle local sem roteador, mas não alcança um broker MQTT externo.
 
@@ -84,7 +86,7 @@ O simulador usa a **mesma interface web** e emula as rotas HTTP; ele não contro
 python3 tools/demo_server.py
 ```
 
-Abra `http://127.0.0.1:8765/`. Para validar o editor de pixels, use `npm test` com Node.js. Os testes cobrem endereçamento, alternância e validação dos 64 pixels.
+Abra `http://127.0.0.1:8765/`. Para validar o editor de pixels, use `npm test` com Node.js. Execute também `python3 -m unittest discover -s tests` para verificar as rotas do simulador. Os testes cobrem endereçamento, alternância e validação dos 64 pixels, além das rotas de estado e envio.
 
 ## API HTTP
 

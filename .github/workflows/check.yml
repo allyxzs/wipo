@@ -1,0 +1,25 @@
+name: Check WiPo
+on:
+  push:
+  pull_request:
+jobs:
+  web-and-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: python3 -m unittest discover -s tests
+      - run: python3 tools/embed_web.py && git diff --exit-code -- include/web_assets.h
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        display: [matrix, lcd]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp include/config.example.h include/config.h
+      - run: python3 -m pip install platformio
+      - run: python3 -m platformio run -e ${{ matrix.display }}
