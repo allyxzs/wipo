@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="36" viewBox="0 0 174 36" role="img" aria-label="ESP32 Wi-Fi">
+  <rect width="174" height="36" rx="8" fill="#192638"/>
+  <rect x="82" width="92" height="36" rx="8" fill="#81d9bd"/>
+  <path d="M82 0h8v36h-8z" fill="#81d9bd"/>
+  <text x="41" y="23" text-anchor="middle" fill="#f5f7fa" font-family="Arial,sans-serif" font-size="13" font-weight="bold">ESP32</text>
+  <text x="128" y="23" text-anchor="middle" fill="#16322d" font-family="Arial,sans-serif" font-size="13" font-weight="bold">Wi-Fi</text>
+</svg>

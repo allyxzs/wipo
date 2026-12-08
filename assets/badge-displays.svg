@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="265" height="36" viewBox="0 0 265 36" role="img" aria-label="Displays MAX7219 e LCD 16x2">
+  <rect width="265" height="36" rx="8" fill="#192638"/>
+  <rect x="91" width="174" height="36" rx="8" fill="#8eb3df"/>
+  <path d="M91 0h8v36h-8z" fill="#8eb3df"/>
+  <text x="45" y="23" text-anchor="middle" fill="#f5f7fa" font-family="Arial,sans-serif" font-size="13" font-weight="bold">DISPLAYS</text>
+  <text x="177" y="23" text-anchor="middle" fill="#172b42" font-family="Arial,sans-serif" font-size="13" font-weight="bold">MAX7219 / LCD 16x2</text>
+</svg>

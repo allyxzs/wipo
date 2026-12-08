@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="215" height="36" viewBox="0 0 215 36" role="img" aria-label="Protocolos HTTP e MQTT">
+  <rect width="215" height="36" rx="8" fill="#192638"/>
+  <rect x="93" width="122" height="36" rx="8" fill="#caa9e6"/>
+  <path d="M93 0h8v36h-8z" fill="#caa9e6"/>
+  <text x="46" y="23" text-anchor="middle" fill="#f5f7fa" font-family="Arial,sans-serif" font-size="13" font-weight="bold">PROTOCOLO</text>
+  <text x="154" y="23" text-anchor="middle" fill="#342446" font-family="Arial,sans-serif" font-size="13" font-weight="bold">HTTP + MQTT</text>
+</svg>

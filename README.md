@@ -1,9 +1,9 @@
 <div align="center">
   <img src="assets/logo.svg" width="560" alt="WiPo — pixels no ar">
   <p><strong>Escreva. Desenhe. Acenda.</strong><br>Um estúdio no navegador para controlar um display conectado ao ESP32.</p>
-  <img src="https://img.shields.io/badge/ESP32-Wi--Fi-81d9bd?style=for-the-badge" alt="ESP32 Wi-Fi">
-  <img src="https://img.shields.io/badge/displays-MAX7219%20%2F%20LCD%2016x2-8eb3df?style=for-the-badge" alt="Matriz ou LCD">
-  <img src="https://img.shields.io/badge/protocolo-HTTP%20%2B%20MQTT-caa9e6?style=for-the-badge" alt="HTTP e MQTT">
+  <img src="assets/badge-esp32.svg" alt="ESP32 Wi-Fi">
+  <img src="assets/badge-displays.svg" alt="Matriz MAX7219 ou LCD 16x2">
+  <img src="assets/badge-protocol.svg" alt="HTTP e MQTT">
 </div>
 
 ![Prévia ilustrativa do painel WiPo](assets/overview.svg)
