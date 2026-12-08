@@ -7,8 +7,12 @@
 #include "web_assets.h"
 
 #if WIPO_MATRIX
-#include <LedControl.h>
-LedControl display(WIPO_MATRIX_DIN, WIPO_MATRIX_CLK, WIPO_MATRIX_CS, 1);
+void maxWrite(uint8_t registerAddress,uint8_t value) {
+  digitalWrite(WIPO_MATRIX_CS,LOW);
+  shiftOut(WIPO_MATRIX_DIN,WIPO_MATRIX_CLK,MSBFIRST,registerAddress);
+  shiftOut(WIPO_MATRIX_DIN,WIPO_MATRIX_CLK,MSBFIRST,value);
+  digitalWrite(WIPO_MATRIX_CS,HIGH);
+}
 #else
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
@@ -64,7 +68,7 @@ void renderMatrix() {
       }
       if(lit) bits|=(1<<(7-x));
     }
-    display.setRow(0,y,bits);
+    maxWrite(y+1,bits);
   }
 }
 #else
@@ -164,7 +168,14 @@ void setup() {
   Serial.begin(115200);
   currentPixels.reserve(64);currentPixels="";for(int i=0;i<64;i++)currentPixels+='0';
 #if WIPO_MATRIX
-  display.shutdown(0,false);display.setIntensity(0,5);display.clearDisplay(0);renderMatrix();
+  pinMode(WIPO_MATRIX_DIN,OUTPUT);pinMode(WIPO_MATRIX_CLK,OUTPUT);pinMode(WIPO_MATRIX_CS,OUTPUT);
+  digitalWrite(WIPO_MATRIX_CS,HIGH);
+  maxWrite(0x0F,0); // display test off
+  maxWrite(0x09,0); // no BCD decoding
+  maxWrite(0x0B,7); // eight rows
+  maxWrite(0x0A,5); // brightness 0..15
+  maxWrite(0x0C,1); // leave shutdown mode
+  renderMatrix();
 #else
   Wire.begin(21,22);display.init();display.backlight();renderLcd();
 #endif
